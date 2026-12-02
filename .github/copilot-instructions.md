@@ -291,3 +291,21 @@ The look & feel and usage patterns stay the same as in the existing apps, but ne
 - **Bot behavior**: Implement deterministically in `services/BotActions.ts` (or dedicated services), driven by `NavigationState`; cover with unit tests.
 - **Translations**: New locale = new JSON file in `src/locales/` with identical keys to `en.json` (lint validates keys and placeholders).
 - **PWA icons**: Replace `public/img/icons/app-icon.png`, run `npm run generate-pwa-assets`.
+
+## Subagent Model Selection
+
+The user explicitly wants the agent to choose the model for every subagent (`model` parameter of the `task` tool) by task type, to use tokens and model prices efficiently. Use the **latest version** of the three Claude families. Currently these are `claude-haiku-5.5`, `claude-sonnet-5.5` and `claude-opus-5.5`; switch to newer versions of the same family as soon as they are offered.
+
+| Task type | Model | Examples |
+|-----------|-------|----------|
+| **Mechanical**: well specified, output easy to verify, no judgement | **Haiku** | Running lint/unit tests/build/e2e and reporting failures (`task` agent), file inventories and searches (`explore` agent), verbatim transcription of a **text-layer** PDF, bulk renames, applying a precisely described change, checking encoding/page markers |
+| **Coding with judgement**: also image reading | **Sonnet** | Implementing an implementation step (services, components, tests) following the guidelines, debugging failing tests, code review, transcribing **scans, card sheets and solo boards** from images, extracting/identifying icons |
+| **Hard reasoning** | **Opus** | Analyzing solo rules and cards for ambiguities and conflicts, app plans and architecture, complex bot decision logic with many edge cases, reviewing plans/designs (`rubber-duck`), a task that already failed with Sonnet |
+
+Rules:
+
+- **Images**: anything that reads rules or values from images (scans, card photos, board renders) needs at least **Sonnet**. Haiku is only for trivial image checks (e.g. "is the page empty").
+- **Long context**: split the work into small, bounded tasks with exact inputs (see the `create-solo-helper-app` skill) instead of long contexts. Use `context_tier: "long_context"` only if the input cannot be split (e.g. cross-checking a complete rulebook), with the model required by the task type.
+- **Start with the cheapest model that fits** the task type. If a result is not good enough (e.g. summarized instead of transcribed, missed rules, failing code), rerun a narrower task with the **next larger model** - do not retry with the same model.
+- State the chosen model and the reason in one short line in the progress update when starting a subagent.
+- A model named by the user in the current request always takes precedence.
