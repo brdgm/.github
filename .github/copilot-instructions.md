@@ -137,6 +137,7 @@ npm run generate-pwa-assets  # Generate PWA icons from public/img/icons/app-icon
 
 ### Branching, Build & Deployment
 - Default branch `develop`; `master` holds released versions. Features are developed in branches and merged via PR.
+- **Ask before any action on GitHub**: make changes (branches, commits) only locally. Push, create/close/merge PRs, comment, trigger workflows or change any other GitHub state only after the user explicitly confirms it - this applies to bulk changes across many repos as well.
 - Each project has `appDeployName` in `package.json`; Vite base path is `/${appDeployName}/`.
 - Workflows in `.github/workflows/` (`build.yml`, `test-e2e.yml`, `deploy.yml`, `release.yml`, `release-drafter.yml`) only delegate to the shared `brdgm/github-action-*` actions - copy them unchanged from a recent app (`stats-*` inputs in `deploy.yml`/`release.yml` only for Karma Games apps).
 - A `languages.json` is generated at build time from `src/locales/` for the brdgm.github.io game index.
