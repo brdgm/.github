@@ -30,6 +30,7 @@ Best practices for new code, based on an audit of the apps since 2024. They take
 - Use the most specific chai assertion (Sonar S5906, the most frequent issue in all apps): `expect(list).to.have.lengthOf(3)` instead of `expect(list.length).to.eq(3)`, `.to.be.true`/`.to.be.undefined` instead of `.to.eq(true)`/`.to.eq(undefined)`.
 - Always assert the expected error message (Sonar S5958): `expect(() => deck.draw()).to.throw('Pile is empty.')`, not a bare `.to.throw()`. `findMandatory` throws `No item with key: <key>`.
 - Unique test titles within a `describe` (Sonar S8754). Repeated tests that only differ in their input data go into one test with a loop over a data table (Sonar S5976).
+- In such loops, the assertion message describes the test case (input data), never the expected value: `expect(getFloor(card), card.id).to.eq(expected)`, not `expect(getFloor(card), expected).to.eq(expected)` (Sonar S5863).
 
 ## Sonar Rules for Code
 
@@ -39,6 +40,7 @@ SonarCloud analyzes every PR. Avoid these issues found repeatedly in the apps:
 - Default-exported functions are named: `export default function getStarLimit(...)`, never an anonymous `export default (...) => ...` (S7726).
 - Constant lookup lists and collections only used for existence checks are a `Set` with `.has()`, not an array with `.includes()` (S7776).
 - No nested template literals, e.g. ``t(`rules.${t(`...`)}`)`` - build the inner key in a separate variable/computed (S4624).
+- Promises are never left floating (S9383): navigation with `void this.$router.push(...)` / `void router.push(...)` (the result is not needed - the view is re-created on navigation), other promises are awaited or end with `.catch(...)`.
 
 ## Do Not Copy (known smells in existing apps)
 

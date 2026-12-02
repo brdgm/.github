@@ -22,7 +22,7 @@ Rules for the split between `setup()` and the options:
   - return only what the template/options use.
 - **`data()`** for all other local UI state (form inputs, selections, toggles), with typed initial values (`botSilver: undefined as number|undefined`). Do not create the same kind of state in both `setup()` and `data()`.
 - **`computed`** for everything derived (from props, store, navigation state) - no side effects, no store/route mutations, no `draw()` calls. Prefer `computed` over `watch`.
-- **`methods`** for event handlers and actions (store turn → navigate).
+- **`methods`** for event handlers and actions (store turn → navigate). Navigate with `void this.$router.push(...)` - an unhandled promise is flagged by Sonar (S9383).
 - Views are re-created on each route change (`<router-view :key="$route.fullPath"/>`), so values computed once in `setup()` are fine; never rely on mutating plain (non-`ref`) fields of class instances to update the UI.
 
 ## Props, Emits and `v-model`
@@ -74,3 +74,4 @@ Rules for the split between `setup()` and the options:
 | Clickable `<div>` without keyboard support | `ActionBox.vue` in most apps | `<button type="button">` with reset styles (not `role="button"` on a `<div>`, Sonar S6819) |
 | VP formulas inline in `FinalScoring.vue`, untested | `seti`, `south-tigris-scholars` | `util/getXxxVP.ts` with tests |
 | `nanoid` for element IDs | recent apps | Vue `useId()` |
+| `this.$router.push(...)` without handling the returned promise (Sonar S9383) | views in all apps (e.g. `seti`, `south-tigris-scholars`) | `void this.$router.push(...)` |
