@@ -263,6 +263,7 @@ Rules:
 - **Mock helpers**: Reusable `mockXxx(params?)` functions in `tests/unit/helper/` (`mockState`, `mockTurn`/`mockRound`, `mockRouteLocation`, `mockCardDeck`, `mockBotPersistence`, ...), each with an optional `MockXxxParams` interface and sensible defaults. Always check this folder first and reuse/extend existing helpers instead of creating local helper functions in test files.
 - Use fixed card IDs via `CardDeck.fromPersistence(...)` / mock helpers to make tests deterministic.
 - **E2E**: `tests/e2e/smoke-test.spec.ts` plays through setup and at least one turn/round and aborts the game; keep it working when changing the flow. Keep smoke tests focused on functional behavior, not visual details such as element sizes, spacing, positions, or responsive layout. Check visual changes in the browser instead.
+- **No live statistics from tests**: No test, including unit and smoke/E2E tests, may send game statistics to a live endpoint. Unit tests must mock the statistics sender in shared setup; tests of the sender itself must mock its network transport. For smoke/E2E tests, intercept statistics requests in shared setup for every test before any navigation, including requests from additional pages; do not rely on individual tests remembering to mock them. Block service workers in Playwright so they cannot bypass request interception. When testing final scoring, verify that the statistics request is intercepted rather than sent.
 - **Coverage**: Istanbul (lcov), analyzed by SonarCloud.
 
 ## Code Style
