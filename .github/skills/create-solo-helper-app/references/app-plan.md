@@ -10,7 +10,7 @@ A brdgm.me solo helper is **not a "card flipper"**. It replaces the solo deck(s)
 - The app evaluates bot decisions (priorities, tie breakers, conditions, fallbacks) whenever they can be derived from tracked state.
 - The player only gives input when the **board state must be inspected** (e.g. "is the target space free?", "which tile is closest?") or when the input comes from the player's actions (e.g. silver paid to the bot, player passed). Such inputs are asked as late and as simple as possible (one click, `NumberInput`, "Executed" / "Not Possible").
 - The player still follows the full game flow; the app tells them exactly what to do for the bot on the board - and **only** that: nothing the app does automatically is shown as an instruction.
-- Bot actions are shown as **colored action tiles with the solo card iconography**, **one action per screen** (full rules text on click), see "Bot Turn Display" in the plan template.
+- Bot actions are shown as **colored action tiles with meaningful solo card iconography and essential resolved values**, **one action per screen** (execution-only help on click), see "Bot Turn Display" in the plan template and [Action Boxes and Execution Help](../../../copilot-instructions.md#action-boxes-and-execution-help).
 - Ideally the player needs **neither the solo cards nor the solo board**. Physical solo components are only kept where they are really needed (e.g. a place for things the bot collects).
 
 ## 1. Read the Sources
@@ -90,6 +90,8 @@ Identify the information the player needs at a glance during the game, typically
 
 Keep it compact (it floats right, ~145 px wide). The sidebar is **display only**: all player input is asked in the context of the action being executed (turn views, action steps, round end), and mistakes are fixed with the back button. Do not add editable values or correction modals to the sidebar. Leave out information that is irrelevant for the player's decisions (e.g. internal positions or deck counts the physical game does not make useful), and prefer compact visual representations (e.g. small card icons for the cards played this round) over plain numbers.
 
+Do not add a current/discard card view by default: keep only information that genuinely helps the player, preferably as compact counts or symbols. If passing is tracked here, do not duplicate it as a PASS banner on the action tile.
+
 ## 8. Terminology and Rules Texts
 
 - Complete the **glossary EN/DE** in `glossary.md` with all terms (components, actions, resources, phases) as used in the official rulebooks; enum values (kebab-case) are derived from the English terms (and match the `{icon-name}` names). The German translation uses the terms of the German rulebook.
@@ -112,7 +114,7 @@ Present the plan to the user in this structure (concise, tables preferred):
 5. **Solo board and other solo components**: component/area | purpose in the rules | replaced by the app / still needed physically (and why). Summary which physical solo components the player still needs.
 6. **Bot state** to persist (draft of `BotPersistence` and other state in `state.ts`).
 7. **Solo decks**: build rules, card identifier scheme, reference to the card tables in `cards/<deck>-cards.md`, card back information.
-8. **Bot actions**: list of `Action` values with the automated logic (incl. conditions/branches decided by the app) and the remaining player input; "if not possible" handling. **Bot turn display**: one colored action tile per screen with the solo card iconography and resolved values, full rules text in a modal on click; which actions get a screen (only actions the player carries out, none for fully automated effects); which important automated effects are shown as notices; buttons per action ("Executed"/"Not Possible", selections, "Next").
+8. **Bot actions**: list of `Action` values with the automated logic (incl. conditions/branches decided by the app) and the remaining player input; "if not possible" handling. **Bot turn display**: one colored action tile per screen with meaningful solo card icons, essential resolved values and short placement reminders; execution-only help on click with concrete targets/amounts, no internal decision rules or automated work to repeat. Specify tile contents vs. help contents per action, keep secondary physical placements visible, and use subtle difficulty borders. State which actions get a screen (only actions the player carries out, none for fully automated effects), which important automated effects are shown as notices, and buttons per action ("Executed"/"Not Possible", selections, "Next").
 9. **Sidebar** contents and **preserved physical hints**.
 10. **Setup screens** (general setup, bot setup instructions incl. needed/not needed solo components, randomizer).
 11. **End game scoring**: table scoring category | player (entered) | bot (calculated / entered / not scored); statistics if Karma Games.

@@ -62,6 +62,10 @@ Rules for the split between `setup()` and the options:
 - Large inline SVGs (e.g. for highlighting parts of a board) are fine, but must not use global IDs that clash when rendered twice.
 - In `.vue` files the TypeScript rules of `typescript.instructions.md` apply as well (no `any`, no `!` for lookups, `as` casts only for `data()` initial values and `PropType`).
 
+## Action Display
+
+Follow [Action Boxes and Execution Help](../copilot-instructions.md#action-boxes-and-execution-help): action boxes show concise resolved results; their help dialogs explain only the remaining player execution, not decisions or bookkeeping already performed by the app. Keep required physical follow-ups visible, avoid duplicate card/status displays in the sidebar and use subtle variant borders.
+
 ## Do Not Copy (known smells in existing apps)
 
 | Smell | Found in | Instead |
