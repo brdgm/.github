@@ -172,9 +172,21 @@ npm run generate-pwa-assets  # Generate PWA icons from public/img/icons/app-icon
 - `components/structure/FooterButtons.vue`: app wrapper around commons `FooterButtons` with props `backButtonRouteTo` and `endGameButtonType` (`abortGame` during a game, `endGame` on the final screen); calls `state.resetGame()` and routes home.
 - `components/structure/AppIcon.vue`: `<AppIcon type="action" :name="action.action"/>` → `src/assets/icons/<type>/<name>.<extension>`. Icons are extracted from the rulebook: **SVG** if vector graphics are available, otherwise **WebP** (set the `extension` default in `AppIcon.vue` to the predominant format). Icon file names equal the enum values.
 - `BotAction.vue` renders `<component :is="\`action-${action.action}\`">` dispatching to one `action/ActionXxx.vue` per action enum value; each wraps `ActionBox.vue`, which shows the essential resolved action and opens a `ModalDialog` with execution help (`#instruction` slot, unique modal ID via Vue's `useId()` in `setup()`; older apps use `nanoid`). See [Action Boxes and Execution Help](#action-boxes-and-execution-help).
-- `SideBar.vue` (floating right) shows round/turn and bot status; `DebugInfo.vue` dumps navigation state when `state.setup.debugMode` is enabled (checkbox in the credits modal).
+- `SideBar.vue` (floating right) shows round/turn and bot status; `DebugInfo.vue` dumps navigation state when `state.setup.debugMode` is enabled (checkbox in the credits modal); see [Debug View and State Download](#debug-view-and-state-download).
 - Primary flow buttons: `btn btn-primary btn-lg`; "Executed" `btn-success`, "Not Possible" `btn-danger`. Headings `h1` per view, `h3 class="mt-4 mb-3"` for setup sections.
 - Prefer Bootstrap utility classes; scoped SCSS only for game-specific layout.
+
+### Debug View and State Download
+
+Apply these requirements when creating a new app or adding/updating its debug view:
+
+- Show `DebugInfo.vue` only when `state.setup.debugMode` is enabled. Make it available during gameplay and on **all scoring screens**, including any amounts-entry step, so problems can be analyzed during or after a game.
+- Keep the entire debug view **English-only**, including labels and buttons. Do not use i18n or add locale keys for debug UI.
+- Add a **Download state** button at the **bottom of the debug view, below the debug text**.
+- Download a readable JSON file containing the **complete application store state**, including setup, full turn/round history and saved scoring amounts, plus the app name/version, current route and export timestamp. Include the current bot/market or equivalent navigation-state snapshot so changes not yet persisted by pressing Next are available too. Serialize services via their persistence methods, not their internal reactive fields.
+- Use a descriptive filename with the app deploy name and a filesystem-safe timestamp. Download locally; do not upload or send the state automatically. Release temporary object URLs after the download has started.
+- Do **not** add dedicated E2E tests or extend the smoke test solely for debug UI/state downloads. Verify the download and JSON contents with a focused manual/browser check.
+- Do **not** add a README section for this developer-only feature.
 
 ### Action Boxes and Execution Help
 

@@ -52,7 +52,7 @@ Rules for the split between `setup()` and the options:
 - Keep templates simple - move complex expressions into computed properties.
 - Images: `alt=""` for decorative icons; meaningful `alt` if the image carries information not available as text. Inline `<svg>` icons need `aria-hidden="true"` (decorative) or an `aria-label` (Sonar ImgWithoutAltCheck).
 - Every `<input>`/`<select>` has an associated label: `id` on the input and `<label for="...">`, or the input nested inside the `<label>`; every `<label>` has text and belongs to a control (Sonar InputWithoutLabelCheck, S6853).
-- All user-visible texts via i18n (see `i18n.instructions.md`) - except the credits modal, the home page disclaimer and the debug mode label, which are intentionally English-only in all apps.
+- All user-visible texts via i18n (see `i18n.instructions.md`) - except the credits modal, the home page disclaimer, the debug mode label and the entire debug view (including its Download state button), which are intentionally English-only in all apps. Follow [Debug View and State Download](../copilot-instructions.md#debug-view-and-state-download).
 - Scoped SCSS for component-specific styles; no inline `style` attributes except bound dynamic values; global styles only in `App.vue`.
 
 ## Component Size and Logic Placement
