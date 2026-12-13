@@ -1,8 +1,10 @@
 name-template: 'Next Release'
 tag-template: 'next'
 
-exclude-labels:
-  - dependencies
+categories:
+  - type: pre-exclude
+    when:
+      label: dependencies
 exclude-contributors:
   - renovate
 
