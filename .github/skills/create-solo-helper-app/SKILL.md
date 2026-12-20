@@ -194,13 +194,16 @@ Default (all apps except Karma Games) - a **simple final scoring screen**:
   - Bot categories that are entered are split like the player's categories; rule hints for the bot (e.g. a different scoring for certain cards) are shown next to the input.
   - No winner banner while the VP are being entered (it shows a misleading result for empty inputs); show a notice only for an actual tie with the solo tie rule.
 - Optionally a separate `EndOfGameAmounts.vue` + `FinalAmounts.vue` step if many values must be entered first (`grand-austria-hotel`).
+- When scoring amounts are stored, declare `finalScoringAmount: undefined` in the Pinia store's initial state and clear it in `resetGame()`. Test that saved amounts survive a reload and are cleared on game reset.
 
 ## Step 6: Game Statistics (Karma Games only)
 
-Only for games published by **Karma Games** (`clans-of-caledonia`, `millennia`, `thiefdom`). Skip for all other publishers.
+Only for games published by **Karma Games** (`bloomworks`, `clans-of-caledonia`, `millennia`, `thiefdom`). Skip for all other publishers.
 
 - Two-step end: `EndOfGameAmounts.vue` (enter amounts, stored in `state.finalScoringAmount`) → `EndOfGame.vue` with `FinalScoring.vue`.
+- Declare `gameStatsSend: false` in the Pinia store's initial state so it is persisted and restored after a reload; reset it in `resetGame()`.
 - In `FinalScoring.vue` `mounted()`: if `!state.gameStatsSend`, build a flat stats object (`version`, difficulty/mode, player and bot VP per category, per-round/turn statistics) and call `postGameStats(stats, import.meta.env.VITE_STATS_FORM_URL, import.meta.env.VITE_STATS_FIELD_MAPPING)`, then set `state.gameStatsSend = true`. `resetGame()` resets `gameStatsSend`.
+- Test that the submission flag survives a store reload, that the game reset clears it, and that revisiting or refreshing final scoring does not resubmit.
 - Per-turn stats recorded while playing (optional fields on the turn, small helpers in `util/`) with unit tests.
 - Workflows `deploy.yml` and `release.yml` need the `stats-forms-url`/`stats-field-mapping` inputs (copy from `clans-of-caledonia`); the Google Form and repo variables `VITE_STATS_FORM_URL`/`VITE_STATS_FIELD_MAPPING` are set up manually by the user - list the stats field names for the form.
 

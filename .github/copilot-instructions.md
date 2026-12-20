@@ -147,6 +147,7 @@ npm run generate-pwa-assets  # Generate PWA icons from public/img/icons/app-icon
 ### State Management (`store/state.ts`)
 - `export const useStateStore = defineStore(\`${name}.state\`, { ..., persist: true })` with `name` from `package.json` (legacy apps use `.store` - do not copy).
 - State always contains `language`, `baseFontSize`, `setup` (game options, incl. `debugMode?`) and the game progression (`turns: Turn[]` or `rounds: Round[]` with nested turns).
+- Declare every top-level persisted property in the initial state, including optional properties such as `finalScoringAmount: undefined`; adding them later to the store does not persist them.
 - Actions: `resetGame()`, `storeTurn(turn)` / `storeRound(round)` / `storeRoundTurn(turn)`. Storing a turn **removes all later turns** (`filter(item => item.turn < turn.turn)`) so going back and changing a decision recalculates the future.
 - All persistence interfaces (`BotPersistence`, `CardDeckPersistence`, ...) are defined and exported in `state.ts`. Persist only plain data and **IDs** (e.g. card IDs), never class instances.
 
@@ -205,7 +206,7 @@ Design for a player who already knows the rules: the app has resolved the bot's 
 
 ### End Game Scoring and Game Statistics
 - Default: simple final scoring screen (`GameEnd.vue` + `components/scoring/FinalScoring.vue`): one column for the player and one for the bot, one row per scoring category of the base game. The player's VP are entered per category with `NumberInput`, the bot's amounts are pre-filled from tracked state or entered, and VP are calculated.
-- **Only apps for Karma Games titles** (`clans-of-caledonia`, `millennia`, `thiefdom`) record anonymous game statistics: `EndOfGameAmounts` → `EndOfGame`, `postGameStats(data, import.meta.env.VITE_STATS_FORM_URL, import.meta.env.VITE_STATS_FIELD_MAPPING)` in `FinalScoring.vue` `mounted()` guarded by `state.gameStatsSend`, and `stats-*` inputs in `deploy.yml`/`release.yml`. Do not add this to other apps.
+- **Only apps for Karma Games titles** (`bloomworks`, `clans-of-caledonia`, `millennia`, `thiefdom`) record anonymous game statistics: `EndOfGameAmounts` → `EndOfGame`, `postGameStats(data, import.meta.env.VITE_STATS_FORM_URL, import.meta.env.VITE_STATS_FIELD_MAPPING)` in `FinalScoring.vue` `mounted()` guarded by `state.gameStatsSend`, and `stats-*` inputs in `deploy.yml`/`release.yml`. Initialize `finalScoringAmount: undefined` and `gameStatsSend: false` in the persisted store state, and reset both for a new game. Do not add statistics to other apps.
 
 ## brdgm-commons Integration
 
