@@ -176,7 +176,11 @@ npm run generate-pwa-assets  # Generate PWA icons from public/img/icons/app-icon
 - `components/structure/AppIcon.vue`: `<AppIcon type="action" :name="action.action"/>` → `src/assets/icons/<type>/<name>.<extension>`. Icons are extracted from the rulebook: **SVG** if vector graphics are available, otherwise **WebP** (set the `extension` default in `AppIcon.vue` to the predominant format). Icon file names equal the enum values.
 - `BotAction.vue` renders `<component :is="\`action-${action.action}\`">` dispatching to one `action/ActionXxx.vue` per action enum value; each wraps `ActionBox.vue`, which shows the essential resolved action and opens a `ModalDialog` with execution help (`#instruction` slot, unique modal ID via Vue's `useId()` in `setup()`; older apps use `nanoid`). See [Action Boxes and Execution Help](#action-boxes-and-execution-help).
 - `SideBar.vue` (floating right) shows round/turn and bot status; `DebugInfo.vue` dumps navigation state when `state.setup.debugMode` is enabled (checkbox in the credits modal); see [Debug View and State Download](#debug-view-and-state-download).
-- Primary flow buttons: `btn btn-primary btn-lg`; "Executed" `btn-success`, "Not Possible" `btn-danger`. Headings `h1` per view, `h3 class="mt-4 mb-3"` for setup sections.
+- **Button colors** (`btn btn-lg` for flow buttons) depend on the options offered on the screen:
+  - Only one way to continue: a single blue button (`btn-primary`, e.g. "Next").
+  - Success or failure: green (`btn-success`, e.g. "Executed") and red (`btn-danger`, e.g. "Not Possible" or another reason for the failure). **Never combine a blue button with a red one** - if there is a red button, the button to continue is green, also when it is labeled "Next".
+  - Failures that are edge cases and will hardly ever happen (e.g. "Crater is full", a supply that is practically never empty): red outlined (`btn-outline-danger`) instead of filled, so they do not distract from the likely options.
+- Headings `h1` per view, `h3 class="mt-4 mb-3"` for setup sections.
 - Prefer Bootstrap utility classes; scoped SCSS only for game-specific layout.
 
 ### Debug View and State Download
