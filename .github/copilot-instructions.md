@@ -28,7 +28,7 @@ brdgm-resources/apps/<appDeployName>-solo-helper/
 
 - These files are **never stored in the public app repos** and never referenced by app code, tests or build. Do not copy longer rules passages into code or comments.
 - When working on an app, look for its folder there: it is the primary source for rules, solo cards, terms and the decisions of the plan. Prefer it over guessing or re-reading PDFs. Keep `app-plan.md` up to date when decisions change.
-- Only apps created with the `create-solo-helper-app` skill (2026 onwards, e.g. `sixty-below`) have such a folder. Older apps have none - that is fine, just continue without it.
+- Only apps created with the `create-solo-helper-app` skill (2026 onwards, e.g. `sixty-below`) have such a folder. Older apps have none - that is fine, just continue without it. Exception: `apps/south-tigris/german-translation.md` contains the rules for the German texts of the three `south-tigris-*` apps - read it before changing their `de.json`.
 - **Repo not in the workspace**: if `brdgm-resources` is not part of the workspace and the app has (or may have) a resources folder - i.e. it was created with the skill, or is newer than the apps listed in [Reference Implementations](#reference-implementations-important), or the GitHub tools show `apps/<appDeployName>-solo-helper` in `brdgm/brdgm-resources` - ask the user (ask-questions tool) to add `brdgm-resources` to the workspace before working with rules, cards or the plan. Do not continue on guessed rules.
 
 ## Reference Implementations (Important)
@@ -182,6 +182,7 @@ npm run generate-pwa-assets  # Generate PWA icons from public/img/icons/app-icon
   - Failures that are edge cases and will hardly ever happen (e.g. "Crater is full", a supply that is practically never empty): red outlined (`btn-outline-danger`) instead of filled, so they do not distract from the likely options.
 - Headings `h1` per view, `h3 class="mt-4 mb-3"` for setup sections.
 - Prefer Bootstrap utility classes; scoped SCSS only for game-specific layout.
+- **Layout must not depend on the text length of one language.** Never tune widths or breakpoints to the English texts, other languages are often longer. Let the content determine the width. If a label and its input do not fit side by side with the label on one line, move the input below instead of squeezing the label. Related inputs stay aligned and move together.
 
 ### Debug View and State Download
 
@@ -241,7 +242,9 @@ Always use `ModalDialog` when a modal is needed - never write custom modal marku
 Props: `id` (required), `title`, `centered` (default `true`), `scrollable`, `sizeSm`/`sizeLg`/`sizeXl`, `fullscreen`/`fullscreenSmDown`/.../`fullscreenXxlDown`, `closeI18nKey` (default `action.close`). Slots: `header`, `body`, `footer`. Open via `data-bs-toggle="modal" data-bs-target="#myModal"` or programmatically with `showModal`.
 
 ### Number Inputs
-Always use `NumberInput` - never a plain `<input type="number">`:
+For small numbers entered during the game use `NumberStepper` (text field with -/+ buttons) inside `NumberStepperGroup`, see `components/structure/` in `shackleton-base` (not part of brdgm-commons). Do not use dropdowns for numbers. Prefill inputs with the default or last known value if it rarely changes.
+
+For larger numbers, e.g. final scoring, use `NumberInput` - never a plain `<input type="number">`:
 
 ```vue
 <NumberInput v-model="score" :min="0" :max="100"/>

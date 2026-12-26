@@ -45,10 +45,11 @@ The app is built **incrementally**: first Phase A and B (sources and their trans
    The generic steps 1-6 below are the building blocks: small ones can be merged (e.g. assets + card definitions), and large ones split (e.g. 5b game flow → player/bot turn skeleton, bot actions, round end/milestones). Each step leaves a runnable app.
 4. **One step per turn, then stop.** Implement exactly one implementation step of the plan. Never implement several steps or the whole app in one go. At the end of the step:
    1. Run the validation listed for it, plus the **UTF-8 check** of all changed locale files and Markdown files (no `?`, `Ã`, `Â`, `â€` or `\uFFFD` in place of umlauts and special characters, no BOM - see "File Encoding (UTF-8)" in `copilot-instructions.md`).
-   2. Update the implementation status in `<resources>/app-plan.md`.
-   3. Summarize what was done and what is still open (missing assets, unclear rules - new ones go to `clarifications.md` and are asked - and `TODO`s), and what to review.
-   4. Suggest commit messages (app repo and, if changed, `brdgm-resources`).
-   5. **End the turn.**
+   2. Check changed screens in the browser in all available languages and with artificially lengthened texts, from phone (360px) to desktop width, including the widths in between.
+   3. Update the implementation status in `<resources>/app-plan.md`.
+   4. Summarize what was done and what is still open (missing assets, unclear rules - new ones go to `clarifications.md` and are asked - and `TODO`s), and what to review.
+   5. Suggest commit messages (app repo and, if changed, `brdgm-resources`).
+   6. **End the turn.**
 
    Continue with the next step only after the user has explicitly confirmed the reviewed step (e.g. "step 2 confirmed, continue"). If the implementation reveals that the plan needs to change, propose the change, ask first and update `app-plan.md` (incl. the step list).
 5. Keep the app **runnable after every step**: `npm run lint`, `npm run test:unit run`, `npm run build` and `npm run test:e2e` must pass after **every** step - not only in step 1. Keep one short smoke journey through setup and representative gameplay, ending the game if practical or aborting when a complete game takes too many steps. Update it when the main journey changes, not for every feature. Add separately named integration tests for important UI/state workflows that unit tests cannot adequately cover; keep rule combinations and edge cases in unit tests. Test functional behavior, not layout; check visual details in the browser.
@@ -210,7 +211,7 @@ Only for games published by **Karma Games** (`bloomworks`, `clans-of-caledonia`,
 
 ## Finalize and Publish
 
-1. Full validation: `npm run lint`, `npm run test:unit run`, `npm run build`, `npm run test:e2e`; play a complete game in `npm run dev` (back button, reload in the middle of a game, end of game, zoom, language switch, debug mode).
+1. Full validation: `npm run lint`, `npm run test:unit run`, `npm run build`, `npm run test:e2e`; play a complete game in `npm run dev` (back button, reload in the middle of a game, end of game, zoom, language switch, debug mode). Check all screens in all available languages and with artificially lengthened texts, from phone (360px) to desktop width, including the widths in between.
 2. Check `en.json`/`de.json` completeness and wording against the EN/DE rulebooks (`<resources>/rules/`, `glossary.md`), remove `TODO`s and unused keys/icons/dependencies (e.g. `nanoid` if copied from a reference app).
 3. Check against the confirmed plan (`<resources>/app-plan.md`): everything the plan assigns to the app is automated, all preserved hints and sidebar contents are present, every solo card is defined with its identifier, the solo cards and the solo board are superfluous except the parts documented as still needed (and named in the bot setup instructions). Update the implementation status and record deviations in the plan. Ask the user again about all `open` entries in `clarifications.md`.
 4. Make sure the app repo contains no rulebook PDFs, scans or transcriptions, and nothing in the app (code, tests, build) references `brdgm-resources`.

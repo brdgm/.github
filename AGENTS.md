@@ -11,4 +11,6 @@ Before editing, read the matching files in `.github/instructions/`:
 - `src/**/*.ts`, `tests/**/*.ts`: `typescript.instructions.md`
 - `locales/*.json`: `i18n.instructions.md`
 
+Record lasting preferences and lessons learned in these shared instructions (or in `brdgm-resources` for a single game), not in the private memory of an AI tool. Propose the wording to the user first.
+
 To create a new app, or to plan or continue one, follow `.github/skills/create-solo-helper-app/SKILL.md`.
