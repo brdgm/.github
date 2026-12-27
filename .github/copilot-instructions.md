@@ -10,14 +10,14 @@ This workspace contains **board game solo helper applications** built with Vue 3
 - **Solo Helper Projects** (`*-solo-helper`): One Vue 3 PWA per board game
 - **brdgm.github.io**: Deployment target and game index website (`games-index.json`, `resources/images/games/<appDeployName>.webp`)
 - **.github**: Central Copilot instructions, skills and release-drafter config. CI/CD logic lives in shared GitHub Actions (`brdgm/github-action-build`, `-deploy`, `-release`, `-test-e2e`, `-release-drafter`) and `brdgm/renovate-config`
-- **brdgm-resources** (private): Internal resources, incl. the game sources and the app plan per app in `apps/<appDeployName>-solo-helper/` (see [Game Resources](#game-resources-brdgm-resources))
+- **brdgm-resources** (private): Internal resources, incl. the game sources and the app plan per app in `apps/<appDeployName>/` (see [Game Resources](#game-resources-brdgm-resources))
 
 ## Game Resources (brdgm-resources)
 
 Rulebook PDFs, scans of the solo cards and solo components, their Markdown transcriptions, the glossary and the confirmed app plan are stored in the **private** repo `brdgm/brdgm-resources` (usually checked out next to the app repos), one folder per app:
 
 ```
-brdgm-resources/apps/<appDeployName>-solo-helper/
+brdgm-resources/apps/<appDeployName>/
 ├── rules/          # rulebook PDFs + transcriptions (solo-rules-en.md, solo-rules-de.md, rules-en.md, ...)
 ├── cards/          # card scans / print-and-play files + <deck>-cards.md
 ├── components/     # solo board and other solo components (scans) + <component>.md
@@ -26,10 +26,11 @@ brdgm-resources/apps/<appDeployName>-solo-helper/
 └── app-plan.md     # confirmed app plan incl. implementation status
 ```
 
+- The resource folder uses the app's `appDeployName` from `package.json`, without the `-solo-helper` suffix of the app repo.
 - These files are **never stored in the public app repos** and never referenced by app code, tests or build. Do not copy longer rules passages into code or comments.
 - When working on an app, look for its folder there: it is the primary source for rules, solo cards, terms and the decisions of the plan. Prefer it over guessing or re-reading PDFs. Keep `app-plan.md` up to date when decisions change.
 - Only apps created with the `create-solo-helper-app` skill (2026 onwards, e.g. `sixty-below`) have such a folder. Older apps have none - that is fine, just continue without it. Exception: `apps/south-tigris/german-translation.md` contains the rules for the German texts of the three `south-tigris-*` apps - read it before changing their `de.json`.
-- **Repo not in the workspace**: if `brdgm-resources` is not part of the workspace and the app has (or may have) a resources folder - i.e. it was created with the skill, or is newer than the apps listed in [Reference Implementations](#reference-implementations-important), or the GitHub tools show `apps/<appDeployName>-solo-helper` in `brdgm/brdgm-resources` - ask the user (ask-questions tool) to add `brdgm-resources` to the workspace before working with rules, cards or the plan. Do not continue on guessed rules.
+- **Repo not in the workspace**: if `brdgm-resources` is not part of the workspace and the app has (or may have) a resources folder - i.e. it was created with the skill, or is newer than the apps listed in [Reference Implementations](#reference-implementations-important), or the GitHub tools show `apps/<appDeployName>` in `brdgm/brdgm-resources` - ask the user (ask-questions tool) to add `brdgm-resources` to the workspace before working with rules, cards or the plan. Do not continue on guessed rules.
 
 ## Reference Implementations (Important)
 

@@ -15,7 +15,7 @@ A brdgm.me solo helper is **not a "card flipper"**. It replaces the solo deck(s)
 
 ## 1. Read the Sources
 
-Work with the Markdown transcriptions in `brdgm-resources/apps/<appDeployName>-solo-helper/` (`<resources>`, see [game-components.md](./game-components.md)) - create them first if they do not exist yet:
+Work with the Markdown transcriptions in `brdgm-resources/apps/<appDeployName>/` (`<resources>`, see [game-components.md](./game-components.md)) - create them first if they do not exist yet:
 
 - `rules/solo-rules-en.md` (mandatory), `solo-rules-de.md` (if available), base rules `rules-en.md`/`rules-de.md` for the game flow, terms and end game scoring.
 - `cards/<deck>-cards.md` with **all solo cards (front and back)** of every solo deck. The rules usually only explain the icons and operations - the actual bot actions are defined **on the cards**. Without analyzing every card the bot behavior is not fully understood.

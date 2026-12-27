@@ -4,10 +4,10 @@ Procedure for the transcription part of "Phase A: Gather and Transcribe Sources"
 
 ## Folder Structure
 
-All source files and transcriptions are stored in the **private** repo `brdgm-resources` below `apps/<appDeployName>-solo-helper/` (`<resources>`) - **never in the public app repo**. If `brdgm-resources` is not in the workspace, ask the user to add it first. Create the app folder if it does not exist yet. The source files are kept next to their transcriptions:
+All source files and transcriptions are stored in the **private** repo `brdgm-resources` below `apps/<appDeployName>/` (`<resources>`) - **never in the public app repo**. If `brdgm-resources` is not in the workspace, ask the user to add it first. Create the app folder if it does not exist yet. The source files are kept next to their transcriptions:
 
 ```
-brdgm-resources/apps/<appDeployName>-solo-helper/
+brdgm-resources/apps/<appDeployName>/
 ├── rules/
 │   ├── <original file names>.pdf          # rulebook PDFs as provided (solo, base, expansions; EN/DE)
 │   ├── solo-rules-en.md       # solo rulebook EN (mandatory)

@@ -2,7 +2,7 @@
 
 How to create the skeleton from a recent reference app (`south-tigris-scholars`, `seti`, ...). `<x>` = `appDeployName` (e.g. `seti`), repo folder = `<x>-solo-helper`.
 
-Get the file list of the reference app with `git -C <reference-app> ls-files`. The rulebooks, transcriptions and the plan are in `brdgm-resources/apps/<x>-solo-helper/` - never copy them into the app repo.
+Get the file list of the reference app with `git -C <reference-app> ls-files`. The rulebooks, transcriptions and the plan are in `brdgm-resources/apps/<x>/` - never copy them into the app repo.
 
 ## A. Copy Unchanged
 
